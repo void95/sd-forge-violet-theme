@@ -53,17 +53,16 @@ The buttons at the top right open [Civitai](https://civitai.red/), switch betwee
 ## Tested with
 
 Forge Neo (version of 2026-12-19, Gradio 4.40) on Windows 11, in a Chromium-based browser, on one PC.
-This release was checked in the interface without generating images:
+Version 1.0.0 was checked in the interface without generating images. For 1.0.1, which only removes unused code,
+the start and the main tabs were checked again.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
 - Quick settings on the left and at the top, extra networks on the right and at the bottom
 - Dark and light mode, prompt highlighting, switching between the main tabs, `?nolobe`
 
-Not tested in this release: tidy image info and the share screenshot with a real image, the other languages except German,
+Not tested: tidy image info and the share screenshot with a real image, the other languages except German,
 phones, other browsers, Linux and macOS.
-
-Known issue: Lobe Theme's button for formatting the prompt does not appear in Forge Neo.
 
 ## Changes
 
@@ -80,6 +79,7 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-19 | Theme settings are saved reliably; solid Interrupt button; LobeHub watermark removed from the settings |
 | 2026-12-24 | Forge settings tab: long labels are no longer cut off, **Apply settings** stays visible |
 | 2026-12-24 | Renamed to Violet Theme; unused code and LobeHub's release tooling removed; version tag links to the source code; **Revert to default** waits until the settings are saved |
+| 2026-12-24 | Removed the code of Lobe Theme's prompt format button, which never appeared in Forge Neo |
 
 ## Build
 

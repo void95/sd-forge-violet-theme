@@ -2,7 +2,6 @@ import { LayoutHeader, LayoutMain, LayoutSidebar } from '@lobehub/ui';
 import isEqual from 'fast-deep-equal';
 import { type ReactNode, memo, useEffect } from 'react';
 
-import PromptFormator from '@/features/PromptFormator';
 import '@/locales/config';
 import ImageInfo from '@/modules/ImageInfo/page';
 import PromptHighlight from '@/modules/PromptHighlight/page';
@@ -95,7 +94,6 @@ const Index = memo(() => {
           </div>
           {panelsAt('bottom')}
         </div>
-        <PromptFormator />
         <Share />
         {panelsAt('right')}
       </LayoutMain>
