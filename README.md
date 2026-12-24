@@ -1,0 +1,117 @@
+# Violet Theme for Forge Neo
+
+An OLED black and violet theme for
+[Stable Diffusion WebUI Forge Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) (Gradio 4).
+It rearranges the interface into a top bar, dockable side panels and tidy settings.
+
+> [!NOTE]
+> **This project is vibe coded.** The changes were written by an AI (Claude Code) and tested on one PC.
+> Expect rough edges, and please report problems in the issues.
+
+**Based on [Lobe Theme](https://github.com/lobehub/sd-webui-lobe-theme) by [LobeHub](https://github.com/lobehub)**,
+version 3.5.4, commit [`8a5861a`](https://github.com/lobehub/sd-webui-lobe-theme/commit/8a5861a33258af0698532de1efe47ca5ffebf37d).
+This is a modified version, see [Changes](#changes). It is an unofficial community project and is not affiliated with
+or endorsed by LobeHub or the Forge Neo developers.
+
+## Features
+
+- True black background with a violet accent; both colors can be changed, and there is a light mode
+- No animations, so tabs and menus change at once
+- Quick settings and extra networks (Lora, embeddings, checkpoints) can be docked left, right, top or bottom
+- Prompt syntax highlighting (off by default)
+- Tidy image info: prompt, negative prompt and parameters in separate blocks
+- Share button that saves a screenshot of the image with its settings
+- The theme loads no fonts, icons or scripts from other servers (Forge Neo itself loads one script from cdnjs.cloudflare.com)
+- Interface in 11 languages; newer texts may be missing in some of them
+
+## Installation
+
+1. In Forge Neo, open **Extensions → Install from URL** and paste the address of this repository.
+   Or clone the repository into the `extensions` folder.
+2. If the original Lobe Theme is installed, disable it. Both use the same internal addresses and cannot run together.
+3. Restart Forge Neo.
+
+Node.js is not needed, the built theme is included.
+
+After an update, restart Forge Neo and reload the page with `Ctrl+F5`.
+
+## Usage
+
+The buttons at the top right open [Civitai](https://civitai.red/), switch between dark and light, and open the theme settings.
+
+| Tab in the theme settings | What it changes |
+|---|---|
+| Appearance | Language, colors, logo, SVG icons, warning before leaving the page |
+| Layout | Prompt box, split view |
+| Sidebar | Position, size and behavior of the quick settings and extra networks |
+| Experimental | Tidy image info, prompt syntax highlighting (off by default) |
+
+- **Apply and Restart Interface** saves the settings and reloads the page.
+- The settings are stored in `lobe_theme_config.json` in the extension folder, in the same format as in Lobe Theme. The language is remembered per browser.
+- To see Forge Neo without the theme, add `?nolobe` to the address, for example `http://127.0.0.1:7860/?nolobe`.
+
+## Tested with
+
+Forge Neo (version of 2026-12-19, Gradio 4.40) on Windows 11, in a Chromium-based browser, on one PC.
+This release was checked in the interface without generating images:
+
+- Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
+- Changing, saving and resetting the theme settings
+- Quick settings on the left and at the top, extra networks on the right and at the bottom
+- Dark and light mode, prompt highlighting, switching between the main tabs, `?nolobe`
+
+Not tested in this release: tidy image info and the share screenshot with a real image, the other languages except German,
+phones, other browsers, Linux and macOS.
+
+Known issue: Lobe Theme's button for formatting the prompt does not appear in Forge Neo.
+
+## Changes
+
+Changes compared to Lobe Theme 3.5.4, all made in December 2026:
+
+| Date | Change |
+|---|---|
+| 2026-12-12 | Ported to Forge Neo and Gradio 4: script loading, selectors, settings page, share button, prompt highlighting |
+| 2026-12-12 | New look: OLED black, violet accent, no animations or blur |
+| 2026-12-12 | Removed the prompt editor and the LobeHub links in the footer; full names in dropdowns and tabs; compact model cards |
+| 2026-12-13 | Nothing is loaded from external servers; own logo; faster start; `?nolobe` switch |
+| 2026-12-13 | Removed the cheat sheet link; the Civitai link points to civitai.red |
+| 2026-12-19 | Panels can be docked at every edge; quick settings at the top always show everything; unused theme settings removed |
+| 2026-12-19 | Theme settings are saved reliably; solid Interrupt button; LobeHub watermark removed from the settings |
+| 2026-12-24 | Forge settings tab: long labels are no longer cut off, **Apply settings** stays visible |
+| 2026-12-24 | Renamed to Violet Theme; unused code and LobeHub's release tooling removed; version tag links to the source code; **Revert to default** waits until the settings are saved |
+
+## Build
+
+Only needed if you change the code. Requires Node.js 18 or newer.
+
+```bash
+npm ci
+npx tsc --noEmit
+NODE_ENV=production npx vite build
+```
+
+This writes `javascript/main.js`. Commit it together with the source.
+Keep the exact versions of `antd`, `antd-style`, `@lobehub/ui` and `lucide-*`; newer ones do not work with this code.
+
+## Credits
+
+- [LobeHub](https://github.com/lobehub) and the [contributors](https://github.com/lobehub/sd-webui-lobe-theme/graphs/contributors)
+  of Lobe Theme, which most of this code comes from
+- [Haoming02](https://github.com/Haoming02/sd-webui-forge-classic) for Forge Neo, and
+  [lllyasviel](https://github.com/lllyasviel/stable-diffusion-webui-forge) and
+  [AUTOMATIC1111](https://github.com/AUTOMATIC1111/stable-diffusion-webui) for the projects it is built on
+- Projects credited by Lobe Theme: [Cozy-Nest](https://github.com/Nevysha/Cozy-Nest),
+  [gradio-theme-gallery](https://huggingface.co/spaces/gradio/theme-gallery),
+  [sd-web-ui-quickcss](https://github.com/Gerschel/sd-web-ui-quickcss) and
+  [Dark-Themes-SD-WebUI-Automatic1111](https://github.com/Nacurutu/Dark-Themes-SD-WebUI-Automatic1111)
+
+## License
+
+[GNU AGPL v3.0](LICENSE), the same license as Lobe Theme.
+
+- Copyright © 2023 [LobeHub](https://github.com/lobehub) and contributors (Lobe Theme)
+- Copyright © 2026 [void95](https://github.com/void95) (changes)
+
+The built file `javascript/main.js` contains open source packages under the MIT, ISC and BSD licenses.
+Their notices are in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# built bundle: keep byte-identical
+javascript/main.js -text linguist-generated

@@ -1,0 +1,18 @@
+# personal settings, written by the theme
+/lobe_theme_config.json
+
+# dependencies and build caches
+node_modules/
+*.log
+.env
+.env.*
+.eslintcache
+
+# Python
+__pycache__/
+*.pyc
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/
