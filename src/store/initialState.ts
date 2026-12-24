@@ -64,6 +64,8 @@ export const DEFAULT_SETTING: WebuiSetting = {
 
 export interface StroeState {
   currentTab: string;
+  /** the generate tab the JSON Builder is open on, empty = closed */
+  jsonBuilderTab: string;
   latestVersion: string;
   loading: boolean;
   localeOptions: SelectProps['options'];
@@ -74,6 +76,7 @@ export interface StroeState {
 
 export const initialState: StroeState = {
   currentTab: 'tab_txt2img',
+  jsonBuilderTab: '',
   latestVersion: DEFAULT_VERSION,
   loading: true,
   localeOptions: DEFAULT_LOCALE_OPTIONS,

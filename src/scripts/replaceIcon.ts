@@ -11,6 +11,7 @@ import {
   Book,
   Box,
   Brush,
+  CircleHelp,
   ClipboardList,
   CornerRightUp,
   Dices,
@@ -28,6 +29,7 @@ import {
   RefreshCcw,
   Save,
   Scaling,
+  Search,
   Settings,
   Share2,
   SquarePen,
@@ -82,6 +84,14 @@ export default () => {
     replaceIcon(button, ['📦'], Box, 16);
     replaceIcon(button, ['💞'], Share2, 16);
     replaceIcon(button, ['✨'], Scaling, 16);
+  }
+
+  // Forge's JSON Builder (these emojis come without a variation selector)
+  for (const button of document.querySelectorAll<HTMLElement>('.jb-root button')) {
+    replaceIcon(button, ['🖼'], Image, 16);
+    replaceIcon(button, ['🗑'], Trash, 16);
+    replaceIcon(button, ['🔍'], Search, 16);
+    replaceIcon(button, ['❔'], CircleHelp, 16);
   }
 
   for (const span of document.querySelectorAll('span')) {

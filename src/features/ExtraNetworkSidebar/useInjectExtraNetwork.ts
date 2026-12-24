@@ -17,5 +17,11 @@ export const useInjectExtraNetwork = (type: 'txt' | 'img') => {
     parent: `div#${type}2img_extra_tabs`,
   });
 
+  // The JSON Builder needs the full page width: move it out of the sidebar, next to the generate
+  // settings. The header shows it as its own tab (see Header/useNavBar).
+  useInject(tabReference, `div#${type}2img_json_builder`, {
+    parent: `div#${type}2img_extra_tabs`,
+  });
+
   return extraNetworkSidebarReference;
 };

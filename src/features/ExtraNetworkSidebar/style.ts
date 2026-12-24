@@ -138,6 +138,11 @@ export const useStyles = createStyles(
               display: none;
             }
 
+            /* has its own tab in the header */
+            &[id$='_json_builder-button'] {
+              display: none;
+            }
+
             /* shorter label for the Textual Inversion tab (the button text itself stays) */
             &[id$='_textual_inversion-button'] {
               font-size: 0 !important;
@@ -332,7 +337,14 @@ export const useStyles = createStyles(
 
         .metadata-button {
           &::before {
-            content: 'ℹ️' !important;
+            /* not ℹ️: models-info uses that for its own details button */
+            content: '📄' !important;
+          }
+        }
+
+        .copy-path-button {
+          &::before {
+            content: '📋' !important;
           }
         }
       }
@@ -471,9 +483,14 @@ export const useStyles = createStyles(
         &:has(.models-info-actions-row:hover, > .button-row:hover) {
           .models-info-actions-row {
             inset: 0;
+
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 26px));
+
             width: auto;
             height: auto;
-            padding: 8px 6px 42px;
+            padding: 8px 2px 42px;
+
             background: rgb(0 0 0 / 72%) !important;
             border-radius: 0;
 
@@ -483,7 +500,7 @@ export const useStyles = createStyles(
 
             > button {
               display: flex !important;
-              width: 26px !important;
+              width: 100% !important;
               height: 26px !important;
               font-size: 13px !important;
             }
@@ -495,20 +512,55 @@ export const useStyles = createStyles(
             inset: auto auto 8px 50%;
             transform: translateX(-50%);
 
-            display: flex !important;
+            /* same three columns as above. Forge adds the metadata button only for files that
+               contain metadata; a dimmed one keeps its place, so every menu looks the same */
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 26px));
             gap: 4px;
+            justify-content: center;
 
-            padding: 0;
+            width: 100%;
+            padding: 0 2px;
 
             background: transparent;
+
+            .copy-path-button {
+              order: 1;
+            }
+
+            .metadata-button {
+              order: 2;
+            }
+
+            .edit-button {
+              order: 3;
+            }
+
+            &:not(:has(.metadata-button))::after {
+              content: '📄';
+
+              display: flex;
+              order: 2;
+              align-items: center;
+              justify-content: center;
+
+              height: 26px;
+
+              font-size: var(--text-md);
+
+              opacity: 0.3;
+              background: rgb(255 255 255 / 12%);
+              border-radius: 50%;
+            }
 
             > div {
               display: flex;
               align-items: center;
               justify-content: center;
 
-              width: 26px;
+              width: 100%;
               height: 26px;
+              padding: 0;
 
               background: rgb(255 255 255 / 12%);
               border-radius: 50%;

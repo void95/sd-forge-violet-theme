@@ -21,6 +21,7 @@ export const HEADER_HEIGHT = 64;
 
 const Index = memo(() => {
   const setting = useAppStore(selectors.currentSetting, isEqual);
+  const jsonBuilderOpen = useAppStore((s) => Boolean(selectors.jsonBuilderTab(s)));
   const { cx, styles } = useStyles({
     headerHeight: HEADER_HEIGHT,
     isPrimaryColor: Boolean(setting.primaryColor),
@@ -36,18 +37,23 @@ const Index = memo(() => {
   const quickPosition = setting.sidebarPosition || 'left';
   const extraPosition = setting.extraNetworkSidebarPosition || 'right';
 
-  const wrap = (position: PanelPosition, key: string, panel: ReactNode) =>
+  // the JSON Builder uses the full width; the panel is only hidden because it holds Gradio's nodes
+  const wrap = (position: PanelPosition, key: string, panel: ReactNode, hidden?: boolean) =>
     position === 'left' || position === 'right' ? (
       <LayoutSidebar
         className={styles.sidebar}
         headerHeight={HEADER_HEIGHT}
         key={key}
-        style={{ flex: 0, zIndex: 50 }}
+        style={{ display: hidden ? 'none' : undefined, flex: 0, zIndex: 50 }}
       >
         {panel}
       </LayoutSidebar>
     ) : (
-      <div className={position === 'top' ? styles.dockTop : styles.dockBottom} key={key}>
+      <div
+        className={position === 'top' ? styles.dockTop : styles.dockBottom}
+        key={key}
+        style={hidden ? { display: 'none' } : undefined}
+      >
         {panel}
       </div>
     );
@@ -70,6 +76,7 @@ const Index = memo(() => {
         position,
         'extra',
         <ExtraNetworkSidebar headerHeight={HEADER_HEIGHT} placement={position} />,
+        jsonBuilderOpen,
       ),
   ];
 

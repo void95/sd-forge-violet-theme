@@ -16,6 +16,7 @@ export interface StoreAction {
   onSetSetting: (setting: Partial<WebuiSetting>) => Promise<void>;
   onSetThemeMode: (themeMode: 'light' | 'dark') => void;
   setCurrentTab: () => void;
+  setJsonBuilderTab: (tab: string) => void;
 }
 
 export const createSettings: StateCreator<Store, [['zustand/devtools', never]], [], StoreAction> = (
@@ -94,7 +95,12 @@ export const createSettings: StateCreator<Store, [['zustand/devtools', never]], 
     const currentTab = get_uiCurrentTabContent()?.id;
     consola.info('🤯 [tab] onChange', currentTab);
     if (currentTab && currentTab !== get().currentTab) {
-      set({ currentTab }, false, 'setCurrentTab');
+      // leaving the tab the JSON Builder is open on closes it (e.g. "Send to img2img")
+      const jsonBuilderTab = get().jsonBuilderTab === currentTab ? currentTab : '';
+      set({ currentTab, jsonBuilderTab }, false, 'setCurrentTab');
     }
+  },
+  setJsonBuilderTab: (jsonBuilderTab) => {
+    set({ jsonBuilderTab }, false, 'setJsonBuilderTab');
   },
 });

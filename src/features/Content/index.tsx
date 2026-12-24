@@ -9,10 +9,12 @@ import { type DivProps } from '@/types';
 import SplitView from './SplitView';
 import { removePromptScrollHide } from './removePromptScrollHide';
 import { useStyles } from './style';
+import { useJsonBuilderReturn } from './useJsonBuilderReturn';
 
 const Content = memo<DivProps>(({ className, ...props }) => {
   const mainReference = useRef<HTMLDivElement>(null);
   const { mobile } = useResponsive();
+  const jsonBuilderTab = useAppStore(selectors.jsonBuilderTab);
   const setting = useAppStore(selectors.currentSetting, isEqual);
   const { cx, styles } = useStyles({
     isPromptResizable: setting.promptTextareaType === 'resizable',
@@ -20,6 +22,7 @@ const Content = memo<DivProps>(({ className, ...props }) => {
     tidyImageInfo: setting.enableImageInfo,
   });
 
+  useJsonBuilderReturn();
   useInject(mainReference, '.app', {
     debug: '[layout] inject - Content',
     onSuccess: () => {
@@ -37,6 +40,7 @@ const Content = memo<DivProps>(({ className, ...props }) => {
           setting.layoutSplitPreview && styles.splitView,
           className,
         )}
+        data-json-builder={jsonBuilderTab ? 'open' : undefined}
         ref={mainReference}
         {...props}
       />

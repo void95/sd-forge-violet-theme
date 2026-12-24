@@ -79,6 +79,78 @@ export const useStyles = createStyles(
           background: transparent;
         }
 
+        /* JSON Builder: own tab in the header, alone on the page */
+        #tab_txt2img > #txt2img_json_builder,
+        #tab_img2img > #img2img_json_builder {
+          display: none !important;
+          padding: 0 !important;
+          background: transparent;
+          border: none;
+        }
+
+        &[data-json-builder='open'] {
+          #tab_txt2img > *,
+          #tab_img2img > * {
+            display: none !important;
+          }
+
+          #tab_txt2img > #txt2img_json_builder,
+          #tab_img2img > #img2img_json_builder {
+            display: block !important;
+          }
+        }
+
+        .jb-root {
+          --color-accent: ${token.colorPrimary} !important;
+
+          height: calc(100vh - 110px);
+
+          /* dark text on the pastel labels */
+          .jb-box-tag {
+            color: #000 !important;
+          }
+
+          /* the expanded item list lies on top of the other sections */
+          .jb-section:not(.jb-submit) {
+            background: ${token.colorBgContainer} !important;
+          }
+
+          .jb-side {
+            min-width: 340px;
+          }
+
+          /* resolution and save / load below each other: each fits on one line */
+          .jb-top {
+            flex-direction: column;
+
+            > .jb-section {
+              flex: none !important;
+            }
+
+            .jb-row label {
+              width: 40px;
+            }
+          }
+
+          .jb-save .jb-row {
+            flex-flow: row nowrap;
+
+            > button {
+              flex: 1;
+            }
+          }
+
+          .jb-expand-items {
+            position: static;
+            transform: none;
+            margin-left: auto;
+          }
+
+          * {
+            transition: none !important;
+          }
+        }
+
         .block.gradio-html:has(div.prose) {
           display: block;
 

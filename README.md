@@ -18,6 +18,7 @@ or endorsed by LobeHub or the Forge Neo developers.
 - True black background with a violet accent; both colors can be changed, and there is a light mode
 - No animations, so tabs and menus change at once
 - Quick settings and extra networks (Lora, embeddings, checkpoints) can be docked left, right, top or bottom
+- Forge Neo's JSON Builder has its own tab at the top, with the full page width
 - Prompt syntax highlighting (off by default)
 - Tidy image info: prompt, negative prompt and parameters in separate blocks
 - Share button that saves a screenshot of the image with its settings
@@ -48,13 +49,16 @@ The buttons at the top right open [Civitai](https://civitai.red/), switch betwee
 
 - **Apply and Restart Interface** saves the settings and reloads the page.
 - The settings are stored in `lobe_theme_config.json` in the extension folder, in the same format as in Lobe Theme. The language is remembered per browser.
+- **JSON Builder**: **Send to Prompt** fills the prompt of txt2img or img2img, whichever was open last, and takes you there.
+  With the extra networks panel switched off, the builder stays between Forge Neo's own tabs.
 - To see Forge Neo without the theme, add `?nolobe` to the address, for example `http://127.0.0.1:7860/?nolobe`.
 
 ## Tested with
 
 Forge Neo (version of 2026-12-19, Gradio 4.40) on Windows 11, in a Chromium-based browser, on one PC.
 Version 1.0.0 was checked in the interface without generating images. For 1.0.1, which only removes unused code,
-the start and the main tabs were checked again.
+the start and the main tabs were checked again. For 1.1.0, the JSON Builder tab (moving a box, sending to txt2img and img2img,
+light mode, split view) and the menu on the model cards were checked.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
@@ -80,6 +84,8 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-24 | Forge settings tab: long labels are no longer cut off, **Apply settings** stays visible |
 | 2026-12-24 | Renamed to Violet Theme; unused code and LobeHub's release tooling removed; version tag links to the source code; **Revert to default** waits until the settings are saved |
 | 2026-12-24 | Removed the code of Lobe Theme's prompt format button, which never appeared in Forge Neo |
+| 2026-12-24 | JSON Builder moved from the sidebar to its own tab at the top |
+| 2026-12-24 | Menu on model cards: same icons in the same places for every model |
 
 ## Build
 
