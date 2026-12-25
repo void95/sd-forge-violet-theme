@@ -59,6 +59,8 @@ Forge Neo (version of 2026-12-19, Gradio 4.40) on Windows 11, in a Chromium-base
 Version 1.0.0 was checked in the interface without generating images. For 1.0.1, which only removes unused code,
 the start and the main tabs were checked again. For 1.1.0, the JSON Builder tab (moving a box, sending to txt2img and img2img,
 light mode, split view) and the menu on the model cards were checked.
+For 1.2.0, the new card icons and the placeholder were checked in dark and light mode on a test page with the real styles,
+not inside a running Forge Neo.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
@@ -86,6 +88,8 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-24 | Removed the code of Lobe Theme's prompt format button, which never appeared in Forge Neo |
 | 2026-12-24 | JSON Builder moved from the sidebar to its own tab at the top |
 | 2026-12-24 | Menu on model cards: same icons in the same places for every model |
+| 2026-12-25 | Line icons instead of emojis on model cards, Scan / Updates and in the JSON Builder |
+| 2026-12-25 | Dark placeholder for models without a preview image |
 
 ## Build
 

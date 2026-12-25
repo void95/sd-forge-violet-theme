@@ -502,7 +502,7 @@ export const useStyles = createStyles(
               display: flex !important;
               width: 100% !important;
               height: 26px !important;
-              font-size: 13px !important;
+              font-size: var(--violet-emoji-size, 13px) !important;
             }
           }
 
@@ -536,6 +536,7 @@ export const useStyles = createStyles(
               order: 3;
             }
 
+            /* a real button's look; its icon comes from styles/components/icons.ts */
             &:not(:has(.metadata-button))::after {
               content: '📄';
 

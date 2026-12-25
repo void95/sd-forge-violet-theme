@@ -6,6 +6,7 @@ import collapse from './components/collapse';
 import container from './components/container';
 import extensions from './components/extensions';
 import gallery from './components/gallery';
+import icons from './components/icons';
 import input from './components/input';
 import label from './components/label';
 import lightboxModal from './components/lightboxModal';
@@ -34,6 +35,7 @@ const GlobalStyle = createGlobalStyle(({ theme }) => [
   tabs(theme),
   popup(theme),
   extensions(theme),
+  icons(theme),
   lightboxModal(theme),
   mobile(),
 ]);
