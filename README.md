@@ -61,6 +61,7 @@ the start and the main tabs were checked again. For 1.1.0, the JSON Builder tab 
 light mode, split view) and the menu on the model cards were checked.
 For 1.2.0, the new card icons and the placeholder were checked in dark and light mode on a test page with the real styles,
 not inside a running Forge Neo.
+1.2.1 only removes unused code; it was built and type-checked, not run.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
@@ -90,6 +91,7 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-24 | Menu on model cards: same icons in the same places for every model |
 | 2026-12-25 | Line icons instead of emojis on model cards, Scan / Updates and in the JSON Builder |
 | 2026-12-25 | Dark placeholder for models without a preview image |
+| 2026-12-25 | Removed the adaptation for the Civitai Helper extension |
 
 ## Build
 
