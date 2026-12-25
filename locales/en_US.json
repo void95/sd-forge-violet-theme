@@ -107,7 +107,7 @@
       "title": "Tidy Image Info"
     },
     "language": {
-      "desc": "Violet Theme language",
+      "desc": "Language of the theme itself (its settings, panel titles and share dialog), not of Forge Neo or extensions",
       "title": "Language"
     },
     "logoType": {

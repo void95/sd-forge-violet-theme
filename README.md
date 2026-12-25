@@ -98,6 +98,7 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-25 | Image fields (img2img, inpaint, gallery, PNG Info) are dark, their symbols use the accent color |
 | 2026-12-25 | Quick settings docked at the top sit below the tab bar |
 | 2026-12-25 | Removed the "SVG icons" setting, the line icons are always on; fixed doubled icons in the card menu |
+| 2026-12-25 | Language names in the theme settings are no longer cut off |
 
 ## Build
 

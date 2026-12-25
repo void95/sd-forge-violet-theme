@@ -46,7 +46,7 @@ const SettingForm = memo(() => {
     () => ({
       children: [
         {
-          children: <Select options={localeOptions} />,
+          children: <Select options={localeOptions} popupMatchSelectWidth={false} style={{ width: 160 }} />,
           desc: t('setting.language.desc'),
           label: t('setting.language.title'),
           name: 'i18n',

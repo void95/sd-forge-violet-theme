@@ -107,7 +107,7 @@
       "title": "Bild-Info übersichtlich"
     },
     "language": {
-      "desc": "Sprache von Violet Theme",
+      "desc": "Sprache des Themes selbst (Einstellungen, Panel-Titel, Teilen-Dialog), nicht von Forge Neo oder Extensions",
       "title": "Sprache"
     },
     "logoType": {
