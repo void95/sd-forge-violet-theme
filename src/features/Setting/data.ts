@@ -5,14 +5,17 @@ import {
   primaryColors as ps,
 } from '@lobehub/ui';
 
-import { kitchenNeutral, kitchenPrimary } from '@/styles/kitchenColors';
+import { kitchenNeutral, kitchenPrimary, oledPrimary } from '@/styles/kitchenColors';
 
 export const primaryColors = {
   kitchen: kitchenPrimary.dark.colorPrimary,
   ...ps,
 };
 
-export const primaryColorsSwatches = [primaryColors.kitchen, ...pcs];
+/** Violet, stored as "no color picked" */
+export const defaultPrimaryColor = oledPrimary.dark.colorPrimary;
+
+export const primaryColorsSwatches = [defaultPrimaryColor, primaryColors.kitchen, ...pcs];
 
 export const neutralColors = {
   kitchen: kitchenNeutral.dark.colorNeutral,
@@ -22,7 +25,7 @@ export const neutralColors = {
 export const neutralColorsSwatches = [neutralColors.kitchen, ...ncs];
 
 export const findCustomThemeName = (type: 'primary' | 'neutral', value?: string): any => {
-  if (!value) return '';
+  if (!value || (type === 'primary' && value === defaultPrimaryColor)) return '';
   let res = type === 'primary' ? primaryColors : neutralColors;
   let result = Object.entries(res).find((item) => {
     return item[1] === value;

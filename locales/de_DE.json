@@ -120,7 +120,7 @@
       "title": "Neutrale Farbe"
     },
     "primaryColor": {
-      "desc": "Akzentfarbe; keine Auswahl = Violett (Standard)",
+      "desc": "Akzentfarbe; die erste, Violett, ist der Standard",
       "title": "Primärfarbe"
     },
     "promptDisplayMode": {

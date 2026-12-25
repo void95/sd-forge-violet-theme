@@ -1,5 +1,6 @@
 import { Form, Swatches } from '@lobehub/ui';
 import { Input, Segmented, Select, Switch } from 'antd';
+import { createStyles } from 'antd-style';
 import isEqual from 'fast-deep-equal';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +11,7 @@ import { type WebuiSetting, selectors, useAppStore } from '@/store';
 import {
   type NeutralColor,
   type PrimaryColor,
+  defaultPrimaryColor,
   findCustomThemeName,
   neutralColors,
   neutralColorsSwatches,
@@ -18,7 +20,17 @@ import {
 } from './data';
 import { SettingItemGroup } from './types';
 
+const useStyles = createStyles(({ css }) => ({
+  // Swatches always starts with an empty "none" circle; the violet one takes its place
+  primarySwatches: css`
+    > div > div:first-child {
+      display: none;
+    }
+  `,
+}));
+
 const SettingForm = memo(() => {
+  const { styles } = useStyles();
   const setting = useAppStore(selectors.currentSetting, isEqual);
   const { onSetSetting, localeOptions } = useAppStore((st) => ({
     localeOptions: st.localeOptions,
@@ -53,11 +65,13 @@ const SettingForm = memo(() => {
         },
         {
           children: (
-            <Swatches
-              activeColor={primaryColor ? primaryColors[primaryColor] : undefined}
-              colors={primaryColorsSwatches}
-              onSelect={(c) => setPrimaryColor(findCustomThemeName('primary', c))}
-            />
+            <div className={styles.primarySwatches}>
+              <Swatches
+                activeColor={primaryColor ? primaryColors[primaryColor] : defaultPrimaryColor}
+                colors={primaryColorsSwatches}
+                onSelect={(c) => setPrimaryColor(findCustomThemeName('primary', c))}
+              />
+            </div>
           ),
           desc: t('setting.primaryColor.desc'),
           label: t('setting.primaryColor.title'),

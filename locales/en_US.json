@@ -120,7 +120,7 @@
       "title": "Neutral Color"
     },
     "primaryColor": {
-      "desc": "Accent color; none selected = violet (default)",
+      "desc": "Accent color; the first one, violet, is the default",
       "title": "Primary Color"
     },
     "promptDisplayMode": {
