@@ -156,7 +156,7 @@
       },
       "position": {
         "title": "Position",
-        "desc": "Where the quick settings are docked. At the top they sit above the tab bar and always fit their content"
+        "desc": "Where the quick settings are docked. At the top they sit below the tab bar and always fit their content"
       }
     },
     "reduceAnimation": {

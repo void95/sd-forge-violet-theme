@@ -50,10 +50,11 @@ export const useStyles = createStyles(
       flex: 1;
       min-width: 0;
     `,
-    /* quick settings docked at the top: above the header, scroll away with the page */
-    aboveHeader: css`
+    /* quick settings docked at the top: below the sticky header (z-index 999), above the docked
+       panels so the dropdown lists stay on top; scroll away with the page */
+    belowHeader: css`
       position: relative;
-      z-index: 1000;
+      z-index: 100;
       width: 100%;
       background: ${token.colorBgLayout};
       border-bottom: 1px solid ${token.colorBorderSecondary};

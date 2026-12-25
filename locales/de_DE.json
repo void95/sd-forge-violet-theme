@@ -156,7 +156,7 @@
       },
       "position": {
         "title": "Position",
-        "desc": "Wo die Quick Settings angedockt sind. Oben liegen sie über der Tab-Leiste und sind immer so hoch wie ihr Inhalt"
+        "desc": "Wo die Quick Settings angedockt sind. Oben liegen sie unter der Tab-Leiste und sind immer so hoch wie ihr Inhalt"
       }
     },
     "reduceAnimation": {

@@ -14,6 +14,7 @@ import {
   CircleHelp,
   ClipboardList,
   CornerRightUp,
+  Crosshair,
   Dices,
   Download,
   FileArchive,
@@ -22,10 +23,12 @@ import {
   Image,
   Laptop2,
   Maximize,
+  Minimize,
   PanelRight,
   Paperclip,
   PencilRuler,
   Play,
+  Redo,
   RefreshCcw,
   Save,
   Scaling,
@@ -84,6 +87,14 @@ export default () => {
     replaceIcon(button, ['📦'], Box, 16);
     replaceIcon(button, ['💞'], Share2, 16);
     replaceIcon(button, ['✨'], Scaling, 16);
+  }
+
+  // Forge's image field
+  for (const button of document.querySelectorAll<HTMLElement>('.forge-container button')) {
+    replaceIcon(button, ['⛶'], Maximize, 16);
+    replaceIcon(button, ['➖'], Minimize, 16);
+    replaceIcon(button, ['✠'], Crosshair, 16);
+    replaceIcon(button, ['↪'], Redo, 16);
   }
 
   // Forge's JSON Builder (these emojis come without a variation selector)

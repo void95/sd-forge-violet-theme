@@ -2,6 +2,7 @@ import { createGlobalStyle } from 'antd-style';
 
 import antdOverride from './antdOverride';
 import button from './components/button';
+import canvas from './components/canvas';
 import collapse from './components/collapse';
 import container from './components/container';
 import extensions from './components/extensions';
@@ -25,6 +26,7 @@ const GlobalStyle = createGlobalStyle(({ theme }) => [
   button(theme),
   container(theme),
   gallery(theme),
+  canvas(theme),
   input(theme),
   label(),
   collapse(theme),

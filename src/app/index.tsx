@@ -62,8 +62,8 @@ const Index = memo(() => {
       </div>
     );
 
-  // quick settings at the top sit above the header with the tab bar (txt2img, img2img …)
-  const quickAboveHeader = setting.enableSidebar && quickPosition === 'top';
+  // quick settings at the top sit below the header, over the full width
+  const quickBelowHeader = setting.enableSidebar && quickPosition === 'top';
 
   const panelsAt = (position: PanelPosition) => [
     setting.enableSidebar &&
@@ -87,14 +87,14 @@ const Index = memo(() => {
   return (
     <>
       <GlobalStyle />
-      {quickAboveHeader && (
-        <div className={styles.aboveHeader}>
-          <QuickSettingSidebar headerHeight={HEADER_HEIGHT} placement="top" />
-        </div>
-      )}
       <LayoutHeader headerHeight={HEADER_HEIGHT}>
         <Header />
       </LayoutHeader>
+      {quickBelowHeader && (
+        <div className={styles.belowHeader}>
+          <QuickSettingSidebar headerHeight={HEADER_HEIGHT} placement="top" />
+        </div>
+      )}
       <LayoutMain>
         <div className={styles.backgroundLite} />
         {panelsAt('left')}

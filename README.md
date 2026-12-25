@@ -62,6 +62,8 @@ light mode, split view) and the menu on the model cards were checked.
 For 1.2.0, the new card icons and the placeholder were checked in dark and light mode on a test page with the real styles,
 not inside a running Forge Neo.
 1.2.1 only removes unused code; it was built and type-checked, not run.
+For 1.3.0, the image fields (loading an image, drawing, dark and light mode) were checked on a test page with Forge Neo's own
+canvas code; the new place of the quick settings was not checked in a running Forge Neo.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
@@ -92,6 +94,8 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-25 | Line icons instead of emojis on model cards, Scan / Updates and in the JSON Builder |
 | 2026-12-25 | Dark placeholder for models without a preview image |
 | 2026-12-25 | Removed the adaptation for the Civitai Helper extension |
+| 2026-12-25 | Image fields (img2img, inpaint, gallery, PNG Info) are dark with a violet pattern, border and symbols |
+| 2026-12-25 | Quick settings docked at the top sit below the tab bar |
 
 ## Build
 
