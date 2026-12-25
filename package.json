@@ -1,6 +1,6 @@
 {
   "name": "sd-forge-violet-theme",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "private": true,
   "description": "OLED black and violet theme for Stable Diffusion WebUI Forge Neo (Gradio 4), based on Lobe Theme by LobeHub.",
   "keywords": [
