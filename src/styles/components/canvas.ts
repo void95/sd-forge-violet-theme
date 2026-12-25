@@ -1,6 +1,6 @@
 import { Theme, css } from 'antd-style';
 
-import { checkerboard, tint } from './checkerboard';
+import { checkerboard } from './checkerboard';
 
 /** Forge's image field (img2img, sketch, inpaint, ControlNet …), which comes light gray */
 export default (token: Theme) => css`
@@ -12,7 +12,7 @@ export default (token: Theme) => css`
 
     .forge-image-container {
       /* no border: it would shift the image against the mouse position */
-      outline: 1px solid ${tint(token, 35)};
+      outline: 1px solid ${token.colorBorderSecondary};
       outline-offset: -1px;
       border-radius: ${token.borderRadius}px;
     }

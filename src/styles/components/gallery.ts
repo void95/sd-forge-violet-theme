@@ -1,11 +1,11 @@
 import { Theme, css } from 'antd-style';
 
-import { checkerboard, tint } from './checkerboard';
+import { checkerboard } from './checkerboard';
 
 export default (token: Theme) => {
   const galleryBackground = css`
     ${checkerboard(token)}
-    border: 1px solid ${tint(token, 35)} !important;
+    border: 1px solid ${token.colorBorderSecondary} !important;
     border-radius: ${token.borderRadius}px !important;
   `;
   return css`
@@ -30,8 +30,15 @@ export default (token: Theme) => {
     /* symbols of empty image fields */
     .gradio-gallery > .empty svg,
     .gradio-image .empty svg,
-    .gradio-image .icon-wrap svg {
+    .gradio-image .icon-wrap svg,
+    .gradio-video .icon-wrap svg,
+    .gradio-file .icon-wrap svg {
       color: ${token.colorPrimary};
+    }
+
+    .gradio-gallery > .empty .icon,
+    .gradio-image .empty .icon {
+      opacity: 1;
     }
 
     /* "no image" placeholder: centered in the whole gallery, not only in its top part */
