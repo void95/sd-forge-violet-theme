@@ -156,10 +156,6 @@
       "desc": "Placer la zone de saisie de la demande à gauche et le bouton de génération à droite, en veillant à ce que l'image générée soit toujours affichée en haut lors du défilement (expérimental)",
       "title": "Diviser le visualiseur"
     },
-    "svgIcons": {
-      "desc": "Remplacer tous les icônes Emoji dans stable diffusion webui par des icônes SVG globalement",
-      "title": "Icônes SVG"
-    },
     "tab": {
       "appearance": "Apparence",
       "experimental": "Expérimental",

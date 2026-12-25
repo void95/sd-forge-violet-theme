@@ -156,10 +156,6 @@
       "desc": "将提示输入框放在左侧，生成按钮放在右侧，确保滚动时生成的图像始终显示在顶部（实验性）",
       "title": "分割预览器"
     },
-    "svgIcons": {
-      "desc": "全局替换 Stable Diffusion webui 中的所有表情符号为 SVG 图标",
-      "title": "SVG 图标"
-    },
     "tab": {
       "appearance": "外观",
       "experimental": "实验性",

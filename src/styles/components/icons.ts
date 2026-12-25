@@ -71,11 +71,8 @@ export default (token: Theme) => {
       background-size: 28px 28px !important;
     }
 
-    /* line icons instead of emojis (setting "SVG icons") */
-    html[data-violet-icons] {
-      /* hides the emojis in the card menu, see ExtraNetworkSidebar/style.ts */
-      --violet-emoji-size: 0px;
-
+    /* line icons instead of emojis; the card menu's emojis are hidden in ExtraNetworkSidebar/style.ts */
+    html {
       ${cardButton('open', Globe)}
       ${cardButton('trigger', Tag)}
       ${cardButton('info', Info)}
@@ -104,7 +101,7 @@ export default (token: Theme) => {
         display: flex;
         gap: 1px;
         align-items: center;
-        font-size: 0;
+        font-size: 0 !important;
 
         &::before { ${icon(ArrowUp, 9)} }
         &::after {

@@ -121,13 +121,6 @@ const SettingForm = memo(() => {
         },
         {
           children: <Switch />,
-          desc: t('setting.svgIcons.desc'),
-          label: t('setting.svgIcons.title'),
-          name: 'svgIcon',
-          valuePropName: 'checked',
-        },
-        {
-          children: <Switch />,
           desc: t('setting.confirmPageUnload.desc'),
           label: t('setting.confirmPageUnload.title'),
           name: 'confirmPageUnload',

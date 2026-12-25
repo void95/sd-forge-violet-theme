@@ -156,10 +156,6 @@
       "desc": "프롬프트 입력 상자를 왼쪽에 놓고 생성 버튼을 오른쪽에 놓아 스크롤할 때 항상 생성된 이미지가 위에 표시되도록 합니다 (실험적)",
       "title": "분할 미리보기"
     },
-    "svgIcons": {
-      "desc": "Stable Diffusion 웹UI의 모든 이모지 아이콘을 전역적으로 SVG 아이콘으로 대체",
-      "title": "SVG 아이콘"
-    },
     "tab": {
       "appearance": "외관",
       "experimental": "실험적 기능",

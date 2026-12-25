@@ -156,10 +156,6 @@
       "desc": "Coloque a caixa de entrada do prompt à esquerda e o botão de geração à direita, garantindo que a imagem gerada seja sempre exibida no topo ao rolar (experimental)",
       "title": "Dividir Visualizador"
     },
-    "svgIcons": {
-      "desc": "Substituir todos os ícones de Emoji no stable diffusion webui por ícones SVG globalmente",
-      "title": "Ícones SVG"
-    },
     "tab": {
       "appearance": "Aparência",
       "experimental": "Experimental",

@@ -56,6 +56,8 @@ const replaceIcon = (element: HTMLElement, emoji: string[], svg: string, size: n
 
 export default () => {
   for (const button of document.querySelectorAll('button')) {
+    // drawn by CSS, see styles/components/icons.ts
+    if (button.classList.contains('models-info-card-btn')) continue;
     replaceIcon(button, ['🖌️'], SquarePen, 16);
     replaceIcon(button, ['🗃️'], FileArchive, 16);
     replaceIcon(button, ['🖼️'], Image, 16);
@@ -116,5 +118,5 @@ export default () => {
     replaceIcon(a, ['❮'], ArrowLeft, 36);
     replaceIcon(a, ['❯'], ArrowRight, 36);
   }
-  consola.success('🤯 [svgIcon] replace');
+  consola.success('🤯 [icons] replace');
 };

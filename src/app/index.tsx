@@ -30,11 +30,8 @@ const Index = memo(() => {
   useEffect(() => {
     if (setting.enableHighlight) PromptHighlight();
     if (setting.enableImageInfo) ImageInfo();
-    if (setting.svgIcon) {
-      replaceIcon();
-      // icons that extensions add later are drawn by CSS, see styles/components/icons.ts
-      document.documentElement.dataset.violetIcons = '';
-    }
+    // icons that extensions add later are drawn by CSS, see styles/components/icons.ts
+    replaceIcon();
   }, []);
 
   // Forge Neo port: quick settings and extra networks can dock at any edge

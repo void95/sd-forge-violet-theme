@@ -156,10 +156,6 @@
       "desc": "Colocar el cuadro de entrada de aviso a la izquierda y el botón de generación a la derecha, asegurando que la imagen generada se muestre siempre en la parte superior al desplazarse (experimental)",
       "title": "Dividir previsualización"
     },
-    "svgIcons": {
-      "desc": "Reemplazar todos los iconos Emoji en stable diffusion webui con iconos SVG globalmente",
-      "title": "Iconos SVG"
-    },
     "tab": {
       "appearance": "Apariencia",
       "experimental": "Experimental",

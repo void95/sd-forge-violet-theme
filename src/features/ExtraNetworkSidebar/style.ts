@@ -335,18 +335,6 @@ export const useStyles = createStyles(
           }
         }
 
-        .metadata-button {
-          &::before {
-            /* not ℹ️: models-info uses that for its own details button */
-            content: '📄' !important;
-          }
-        }
-
-        .copy-path-button {
-          &::before {
-            content: '📋' !important;
-          }
-        }
       }
 
       div#txt2img_extra_networks,
@@ -502,7 +490,7 @@ export const useStyles = createStyles(
               display: flex !important;
               width: 100% !important;
               height: 26px !important;
-              font-size: var(--violet-emoji-size, 13px) !important;
+              font-size: 0 !important;
             }
           }
 
@@ -538,7 +526,7 @@ export const useStyles = createStyles(
 
             /* a real button's look; its icon comes from styles/components/icons.ts */
             &:not(:has(.metadata-button))::after {
-              content: '📄';
+              content: '';
 
               display: flex;
               order: 2;

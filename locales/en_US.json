@@ -167,10 +167,6 @@
       "desc": "Put the prompt input box on the left and the generate button on the right, ensuring that the generated image is always displayed at the top when scrolling (experimental)",
       "title": "Split Previewer"
     },
-    "svgIcons": {
-      "desc": "Replace all Emoji icons in stable diffusion webui with SVG icons globally",
-      "title": "SVG Icons"
-    },
     "tab": {
       "appearance": "Appearance",
       "experimental": "Experimental",

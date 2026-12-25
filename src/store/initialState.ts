@@ -30,7 +30,6 @@ export interface WebuiSetting {
   sidebarFixedMode: 'fixed' | 'float';
   sidebarPosition: PanelPosition;
   sidebarWidth: number;
-  svgIcon: boolean;
 }
 
 export type WebuiSettingKeys = keyof WebuiSetting;
@@ -59,7 +58,6 @@ export const DEFAULT_SETTING: WebuiSetting = {
   sidebarFixedMode: 'fixed',
   sidebarPosition: 'left',
   sidebarWidth: 280,
-  svgIcon: true,
 };
 
 export interface StroeState {

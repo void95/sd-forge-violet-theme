@@ -42,7 +42,7 @@ The buttons at the top right open [Civitai](https://civitai.red/), switch betwee
 
 | Tab in the theme settings | What it changes |
 |---|---|
-| Appearance | Language, colors, logo, SVG icons, warning before leaving the page |
+| Appearance | Language, colors, logo, warning before leaving the page |
 | Layout | Prompt box, split view |
 | Sidebar | Position, size and behavior of the quick settings and extra networks |
 | Experimental | Tidy image info, prompt syntax highlighting (off by default) |
@@ -64,6 +64,7 @@ not inside a running Forge Neo.
 1.2.1 only removes unused code; it was built and type-checked, not run.
 For 1.3.0, the image fields (loading an image, drawing, dark and light mode) were checked on a test page with Forge Neo's own
 canvas code; the new place of the quick settings was not checked in a running Forge Neo.
+For 1.3.1, every accent color was checked on the same test page.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
@@ -94,8 +95,9 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-25 | Line icons instead of emojis on model cards, Scan / Updates and in the JSON Builder |
 | 2026-12-25 | Dark placeholder for models without a preview image |
 | 2026-12-25 | Removed the adaptation for the Civitai Helper extension |
-| 2026-12-25 | Image fields (img2img, inpaint, gallery, PNG Info) are dark with a violet pattern, border and symbols |
+| 2026-12-25 | Image fields (img2img, inpaint, gallery, PNG Info) are dark; pattern, border and symbols use the accent color |
 | 2026-12-25 | Quick settings docked at the top sit below the tab bar |
+| 2026-12-25 | Removed the "SVG icons" setting, the line icons are always on; fixed doubled icons in the card menu |
 
 ## Build
 

@@ -167,10 +167,6 @@
       "desc": "Platzieren Sie das Prompt-Eingabefeld links und die Generierungsschaltfläche rechts, um sicherzustellen, dass das generierte Bild beim Scrollen immer oben angezeigt wird (experimentell)",
       "title": "Split-Previewer"
     },
-    "svgIcons": {
-      "desc": "Ersetzen Sie alle Emoji-Symbole in Stable Diffusion WebUI global durch SVG-Symbole",
-      "title": "SVG-Symbole"
-    },
     "tab": {
       "appearance": "Erscheinungsbild",
       "experimental": "Experimentell",

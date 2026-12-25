@@ -156,10 +156,6 @@
       "desc": "İsteğe bağlı olarak, isteğe bağlı olarak, oluşturulan görüntünün her zaman en üstte görüntülendiğinden, isteğin giriş kutusunu solda ve oluştur düğmesini sağda yerleştirir (deneysel)",
       "title": "Bölünmüş Önizleyici"
     },
-    "svgIcons": {
-      "desc": "Stable diffusion webui'deki tüm Emoji simgelerini global olarak SVG simgeleriyle değiştir",
-      "title": "SVG Simgeleri"
-    },
     "tab": {
       "appearance": "Görünüm",
       "experimental": "Deneysel",

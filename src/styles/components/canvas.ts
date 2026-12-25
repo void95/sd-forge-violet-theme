@@ -61,7 +61,8 @@ export default (token: Theme) => css`
         }
 
         &:hover {
-          background-color: ${token.colorPrimary};
+          /* mixed with black: white icons stay readable on bright accent colors */
+          background-color: color-mix(in srgb, ${token.colorPrimary} 55%, #000);
         }
       }
     }

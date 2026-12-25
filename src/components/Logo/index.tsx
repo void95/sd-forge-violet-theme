@@ -1,5 +1,6 @@
 import { useTheme } from 'antd-style';
 import isEqual from 'fast-deep-equal';
+import { getLuminance } from 'polished';
 import { type CSSProperties, memo } from 'react';
 import { Flexbox } from 'react-layout-kit';
 
@@ -36,7 +37,8 @@ const Logo = memo<LogoProps>(({ size = 32, style }) => {
         <rect fill={theme.colorPrimary} height="24" rx="6" width="24" />
         <path
           d="M12 4.5c.6 3.9 3.6 6.9 7.5 7.5-3.9.6-6.9 3.6-7.5 7.5-.6-3.9-3.6-6.9-7.5-7.5 3.9-.6 6.9-3.6 7.5-7.5z"
-          fill="#fff"
+          // a white star disappears on bright accent colors such as yellow
+          fill={getLuminance(theme.colorPrimary) > 0.5 ? '#000' : '#fff'}
         />
       </svg>
       <span style={{ fontSize: Math.round(size * 0.56), fontWeight: 700, letterSpacing: -0.3 }}>

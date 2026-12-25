@@ -156,10 +156,6 @@
       "desc": "將提示輸入框放在左側，生成按鈕放在右側，確保滾動時始終在頂部顯示生成的圖像（實驗性）",
       "title": "分割預覽器"
     },
-    "svgIcons": {
-      "desc": "全局替換 Stable Diffusion webui 中的所有表情符號為 SVG 圖示",
-      "title": "SVG 圖示"
-    },
     "tab": {
       "appearance": "外觀",
       "experimental": "實驗性",
