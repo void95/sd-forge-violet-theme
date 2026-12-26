@@ -11,6 +11,9 @@ import {
   Book,
   Box,
   Brush,
+  Check,
+  ChevronLeft,
+  ChevronRight,
   CircleHelp,
   ClipboardList,
   CornerRightUp,
@@ -28,6 +31,7 @@ import {
   Paperclip,
   PencilRuler,
   Play,
+  Plus,
   Redo,
   RefreshCcw,
   Save,
@@ -54,10 +58,37 @@ const replaceIcon = (element: HTMLElement, emoji: string[], svg: string, size: n
   }
 };
 
+/** Icon instead of the emoji, the text of the button stays */
+const replaceEmoji = (element: HTMLElement, icons: [emoji: string, svg: string][]) => {
+  const text = element.textContent?.trim() || '';
+  const [emoji, svg] = icons.find(([e]) => text.startsWith(e)) || [];
+  if (!emoji || !svg) return;
+  element.innerHTML = svg.replace('width="24"', 'width="14"').replace('height="24"', 'height="14"');
+  element.append(text.slice(emoji.length).trim());
+};
+
 export default () => {
+  // SD Character Finder: every button has a label. The favorite button is rewritten by Gradio.
+  for (const button of document.querySelectorAll<HTMLElement>('#sdcf_root .gradio-button')) {
+    replaceEmoji(button, [
+      ['🔍', Search],
+      ['◀', ChevronLeft],
+      ['▶', ChevronRight],
+      ['➡️', ArrowRight],
+      ['➕', Plus],
+      ['📋', ClipboardList],
+      ['💾', Save],
+      ['↩', Undo],
+      ['🗑️', Trash],
+      ['⬇️', ArrowDown],
+      ['✅', Check],
+      ['✖', X],
+    ]);
+  }
+
   for (const button of document.querySelectorAll('button')) {
     // drawn by CSS, see styles/components/icons.ts
-    if (button.classList.contains('models-info-card-btn')) continue;
+    if (button.classList.contains('models-info-card-btn') || button.closest('#sdcf_root')) continue;
     replaceIcon(button, ['🖌️'], SquarePen, 16);
     replaceIcon(button, ['🗃️'], FileArchive, 16);
     replaceIcon(button, ['🖼️'], Image, 16);

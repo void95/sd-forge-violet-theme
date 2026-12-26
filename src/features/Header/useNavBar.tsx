@@ -36,7 +36,11 @@ export const useNavBar = (mobile?: boolean) => {
   useSelectorHide('#tabs > .tab-nav:first-of-type');
   useEffect(() => {
     try {
-      const tabs = navList.map(({ id, label }) => ({ id, label }));
+      // SD Character Finder in Extra Networks leaves its own tab empty and hides Forge's button for it
+      const isFinderMoved = gradioApp().querySelector('#sdcf_layout[data-layout="extra_networks"]');
+      const tabs = navList
+        .map(({ id, label }) => ({ id, label }))
+        .filter(({ id }) => !(isFinderMoved && id === 'tab_sd_character_finder'));
       // without the sidebar the builder keeps its place between Forge's own tabs
       if (hasSidebar && gradioApp().querySelector('#txt2img_json_builder')) {
         // behind the tabs of Forge and the extensions, in front of Settings

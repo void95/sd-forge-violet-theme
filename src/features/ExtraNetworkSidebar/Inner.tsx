@@ -7,9 +7,11 @@ import { memo, useState } from 'react';
 import { selectors, useAppStore } from '@/store';
 
 import { useStyles } from './style';
+import { useCharacterFinder } from './useCharacterFinder';
 import { useInjectExtraNetwork } from './useInjectExtraNetwork';
 
 const Inner = memo(() => {
+  useCharacterFinder();
   const txt2imgExtraNetworkSidebarReference = useInjectExtraNetwork('txt');
   const img2imgExtraNetworkSidebarReference = useInjectExtraNetwork('img');
   const setting = useAppStore(selectors.currentSetting, isEqual);

@@ -65,6 +65,9 @@ not inside a running Forge Neo.
 For 1.3.0, the image fields (loading an image, drawing, dark and light mode) were checked on a test page with Forge Neo's own
 canvas code; the new place of the quick settings was not checked in a running Forge Neo.
 For 1.3.1, every accent color was checked on the same test page, for 1.3.2 the neutral pattern of the image fields.
+For 1.4.0, SD Character Finder 0.8.2 was checked in the sidebar on a read-only copy of a running Forge Neo page, where searching
+does not work: picking characters, back and next, both prompt buttons, a wide sidebar, extra networks at the bottom, img2img,
+light mode. The pictures and texts of a picked character and the artist cards were example content.
 
 - Fresh start with default settings, together with other extensions such as ADetailer, Forge Couple and Tag Autocomplete
 - Changing, saving and resetting the theme settings
@@ -101,6 +104,7 @@ Changes compared to Lobe Theme 3.5.4, all made in December 2026:
 | 2026-12-25 | Language names in the theme settings are no longer cut off |
 | 2026-12-25 | The default violet is a color of its own in the accent color picker |
 | 2026-12-25 | The pattern of the image fields no longer shows thin bright lines |
+| 2026-12-26 | SD Character Finder fits into the extra networks sidebar: list first, then the picked character with a back button; side by side when the sidebar is wide |
 
 ## Build
 

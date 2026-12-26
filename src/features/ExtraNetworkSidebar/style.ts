@@ -1,5 +1,7 @@
 import { createStyles } from 'antd-style';
 
+import { characterFinder } from './characterFinder';
+
 export const useStyles = createStyles(
   (
     { css, token },
@@ -110,8 +112,9 @@ export const useStyles = createStyles(
           display: none !important;
         }
 
-        /* header: tabs in an even grid, then toolbar / search / icon buttons each on full rows */
-        .tab-nav {
+        /* header: tabs in an even grid, then toolbar / search / icon buttons each on full rows.
+           Only the panel's own tabs: extensions bring further ones inside */
+        > .tab-nav {
           display: flex !important;
           flex-wrap: wrap;
           gap: 8px;
@@ -579,6 +582,8 @@ export const useStyles = createStyles(
         }
       }
 
+      ${characterFinder(token)}
+
       textarea {
         resize: none;
         overflow-y: hidden !important;
@@ -591,7 +596,7 @@ export const useStyles = createStyles(
       /* docked top/bottom: the panel is wide, so filter / search / icons share one row */
       ${vertical
         ? `
-        && .tab-nav {
+        && .extra-networks > .tab-nav {
           padding: 12px 16px;
 
           > button {
